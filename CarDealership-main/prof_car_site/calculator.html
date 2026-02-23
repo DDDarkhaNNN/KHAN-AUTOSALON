@@ -1,0 +1,309 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Калькулятор кредита — KHAN AUTO</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260218ios2">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" class="logo"> KHAN AUTO</a>
+      <nav class="menu">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="inventory.html" data-i18n="nav_cars">Автомобили</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="calculator.html" aria-current="page" data-i18n="nav_calculator">Калькулятор</a>
+        <a href="gallery.html" data-i18n="nav_gallery">Галерея</a>
+        <a href="videos.html" data-i18n="nav_videos">Видео</a>
+        <a href="blog.html" data-i18n="nav_blog">Блог</a>
+        <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        <a href="reviews.html" data-i18n="nav_reviews">Отзывы</a>
+        <a href="favorites.html" data-i18n="nav_favorites">Избранное</a>
+        <a href="profile.html" data-i18n="nav_profile">Профиль</a>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Мобильная навигация">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="inventory.html" data-i18n="nav_cars">Каталог</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="calculator.html" data-i18n="nav_calculator">Калькулятор</a>
+        <a href="gallery.html" data-i18n="nav_gallery">Галерея</a>
+        <a href="videos.html" data-i18n="nav_videos">Видео</a>
+        <a href="blog.html" data-i18n="nav_blog">Блог</a>
+        <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        <a href="reviews.html" data-i18n="nav_reviews">Отзывы</a>
+        <a href="favorites.html" data-i18n="nav_favorites">Избранное</a>
+        <a href="profile.html" data-i18n="nav_profile">Профиль</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLanguage('ru')">РУ</button>
+        <button class="lang-btn" onclick="setLanguage('kk')">КК</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="calc-hero">
+      <h1 data-i18n="calc_title">Калькулятор кредита</h1>
+      <p data-i18n="calc_subtitle">Рассчитайте ежемесячный платеж для вашего автомобиля</p>
+    </section>
+
+    <div class="calc-grid">
+      <!-- Calculator Input Section -->
+      <section class="calculator-form card">
+        <div class="form-group">
+          <label for="car-price" data-i18n="calc_car_price">Стоимость автомобиля (₸):</label>
+          <input id="car-price" type="number" min="500000" max="50000000" step="100000" value="5000000" placeholder="Введите стоимость">
+          <small data-i18n="calc_currency">Тенге</small>
+        </div>
+
+        <div class="form-group">
+          <label for="down-payment" data-i18n="calc_down_payment">Первоначальный взнос (%):</label>
+          <input id="down-payment" type="range" min="5" max="50" step="5" value="20">
+          <div class="slider-display">
+            <span data-i18n="calc_percent">Процент:</span>
+            <strong id="down-payment-display">20%</strong>
+            <span id="down-payment-amount" style="color:var(--accent)">= 1,000,000 ₸</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loan-amount" data-i18n="calc_loan_amount">Сумма кредита (₸):</label>
+          <input id="loan-amount" type="number" min="100000" readonly style="background:var(--border);cursor:not-allowed">
+        </div>
+
+        <div class="form-group">
+          <label for="interest-rate" data-i18n="calc_interest_rate">Процентная ставка (%) в год:</label>
+          <input id="interest-rate" type="range" min="5" max="25" step="0.5" value="12">
+          <div class="slider-display">
+            <span id="interest-rate-display">12%</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loan-term" data-i18n="calc_loan_term">Срок кредита (месяцев):</label>
+          <select id="loan-term">
+            <option value="12" data-i18n-content="calc_term_12">12 месяцев</option>
+            <option value="24" data-i18n-content="calc_term_24">24 месяца</option>
+            <option value="36" selected data-i18n-content="calc_term_36">36 месяцев</option>
+            <option value="48" data-i18n-content="calc_term_48">48 месяцев</option>
+            <option value="60" data-i18n-content="calc_term_60">60 месяцев</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Calculator Results Section -->
+      <section class="calculator-results card">
+        <h2 data-i18n="calc_results">Результаты расчета</h2>
+        
+        <div class="result-item">
+          <span data-i18n="calc_car_price">Стоимость автомобиля:</span>
+          <strong id="result-car-price" style="color:var(--text)">5,000,000 ₸</strong>
+        </div>
+
+        <div class="result-item">
+          <span data-i18n="calc_down_payment">Первоначальный взнос:</span>
+          <strong id="result-down-payment" style="color:var(--accent)">1,000,000 ₸</strong>
+        </div>
+
+        <div class="result-item">
+          <span data-i18n="calc_loan_amount">Сумма кредита:</span>
+          <strong id="result-loan-amount" style="color:var(--text)">4,000,000 ₸</strong>
+        </div>
+
+        <hr style="margin:16px 0;border:none;border-top:1px solid var(--border)">
+
+        <div class="result-highlight">
+          <div class="result-item-large">
+            <span data-i18n="calc_monthly_payment">Ежемесячный платеж:</span>
+            <div id="result-monthly-payment" style="font-size:32px;color:var(--accent);font-weight:700;margin-top:8px">
+              ≈ 126,667 ₸
+            </div>
+          </div>
+        </div>
+
+        <div class="result-item">
+          <span data-i18n="calc_interest_paid">Общая сумма процентов:</span>
+          <strong id="result-interest" style="color:var(--error)">1,560,012 ₸</strong>
+        </div>
+
+        <div class="result-item">
+          <span data-i18n="calc_total_pay">Итого к выплате:</span>
+          <strong id="result-total" style="color:var(--accent);font-size:18px">5,560,012 ₸</strong>
+        </div>
+
+        <button type="button" class="btn btn-primary" style="width:100%;margin-top:24px" data-i18n="calc_apply">Подать заявку на кредит</button>
+      </section>
+    </div>
+
+    <!-- Payment Schedule -->
+    <section class="card" style="margin-top:40px">
+      <h2 data-i18n="calc_schedule">График платежей (первые 3 месяца)</h2>
+      <div style="overflow-x:auto">
+        <table class="comparison-table" style="width:100%;margin-top:16px">
+          <thead>
+            <tr>
+              <th data-i18n="calc_month">Месяц</th>
+              <th data-i18n="calc_payment">Платеж</th>
+              <th data-i18n="calc_principal">Основная сумма</th>
+              <th data-i18n="calc_interest">Проценты</th>
+              <th data-i18n="calc_balance">Остаток</th>
+            </tr>
+          </thead>
+          <tbody id="schedule-body">
+            <!-- Will be populated by JavaScript -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <small data-i18n="footer_copyright">© 2025 KHAN AUTO. Все права защищены.</small>
+  </footer>
+
+  <!-- Chat Widget -->
+  <div id="chat-bubble" class="chat-bubble" role="button" tabindex="0" aria-label="Открыть чат" data-i18n-label="chat_open_label">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  </div>
+  <div id="chat-widget" class="chat-widget card" role="dialog" aria-label="Чат с поддержкой" style="display: none;">
+    <div class="chat-header">
+      <h4 data-i18n="chat_title">Чем мы можем помочь?</h4>
+      <button id="chat-close" class="icon-btn" aria-label="Закрыть чат" data-i18n-label="chat_close_label">&times;</button>
+    </div>
+    <div id="chat-body" class="chat-body" role="log" aria-live="polite" aria-label="Сообщения чата">
+      <div class="chat-message bot" data-i18n="chat_greeting">Здравствуйте! Задайте ваш вопрос, и я постараюсь помочь.</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="chat-input" placeholder="Введите вопрос..." data-placeholder="chat_placeholder" aria-label="Поле для ввода сообщения" data-i18n-label="chat_input_label">
+      <button id="chat-send" class="btn" aria-label="Отправить сообщение" data-i18n-label="chat_send_label">»</button>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js?v=20260218pro4"></script>
+  <script>
+    function initCalculator() {
+      const carPrice = qs('#car-price');
+      const downPayment = qs('#down-payment');
+      const loanAmount = qs('#loan-amount');
+      const interestRate = qs('#interest-rate');
+      const loanTerm = qs('#loan-term');
+      const scheduleBody = qs('#schedule-body');
+      const applyBtn = qs('.btn-primary');
+      if (!carPrice || !downPayment || !loanAmount || !interestRate || !loanTerm || !scheduleBody) return;
+
+      const locale = () => (localStorage.getItem('lang') === 'kk' ? 'kk-KZ' : 'ru-RU');
+      const formatKzt = (value) => `${Math.round(value).toLocaleString(locale())} ₸`;
+      const clamp = (v, min, max) => Math.min(Math.max(v, min), max);
+
+      const parsePrice = () => {
+        const cleaned = String(carPrice.value || '').replace(/[^\d]/g, '');
+        const raw = Number(cleaned || 0);
+        return clamp(raw, 500000, 50000000);
+      };
+
+      function renderSchedule(principal, monthlyRate, term, monthlyPayment) {
+        scheduleBody.innerHTML = '';
+        let balance = principal;
+
+        for (let month = 1; month <= Math.min(3, term); month++) {
+          const interestPart = monthlyRate > 0 ? balance * monthlyRate : 0;
+          const principalPart = Math.max(0, monthlyPayment - interestPart);
+          balance = Math.max(0, balance - principalPart);
+
+          const row = document.createElement('tr');
+          row.innerHTML = `
+            <td>${month}</td>
+            <td>${formatKzt(monthlyPayment)}</td>
+            <td>${formatKzt(principalPart)}</td>
+            <td>${formatKzt(interestPart)}</td>
+            <td>${formatKzt(balance)}</td>
+          `;
+          scheduleBody.appendChild(row);
+        }
+      }
+
+      function calculate() {
+        const price = parsePrice();
+        carPrice.value = String(price);
+
+        const downPercent = clamp(Number(downPayment.value || 20), 5, 50);
+        const annualRate = clamp(Number(interestRate.value || 12), 0, 60);
+        const term = clamp(Number(loanTerm.value || 36), 1, 120);
+
+        const downAmount = Math.round(price * (downPercent / 100));
+        const principal = Math.max(0, price - downAmount);
+        const monthlyRate = annualRate / 100 / 12;
+
+        let monthlyPayment = 0;
+        if (principal > 0) {
+          if (monthlyRate === 0) {
+            monthlyPayment = principal / term;
+          } else {
+            const factor = Math.pow(1 + monthlyRate, term);
+            monthlyPayment = principal * (monthlyRate * factor) / (factor - 1);
+          }
+        }
+
+        if (!Number.isFinite(monthlyPayment)) monthlyPayment = 0;
+
+        const totalPaid = monthlyPayment * term;
+        const totalInterest = Math.max(0, totalPaid - principal);
+
+        loanAmount.value = String(Math.round(principal));
+        qs('#result-car-price').textContent = formatKzt(price);
+        qs('#result-down-payment').textContent = formatKzt(downAmount);
+        qs('#result-loan-amount').textContent = formatKzt(principal);
+        qs('#result-monthly-payment').textContent = `≈ ${formatKzt(monthlyPayment)}`;
+        qs('#result-interest').textContent = formatKzt(totalInterest);
+        qs('#result-total').textContent = formatKzt(totalPaid);
+
+        qs('#down-payment-display').textContent = `${downPercent}%`;
+        qs('#down-payment-amount').textContent = `= ${formatKzt(downAmount)}`;
+        qs('#interest-rate-display').textContent = `${annualRate}%`;
+
+        renderSchedule(principal, monthlyRate, term, monthlyPayment);
+      }
+
+      [carPrice, downPayment, interestRate, loanTerm].forEach((el) => {
+        el.addEventListener('input', calculate);
+        el.addEventListener('change', calculate);
+      });
+
+      if (applyBtn) {
+        applyBtn.addEventListener('click', () => {
+          let resultDiv = qs('#calc-apply-result');
+          if (!resultDiv) {
+            resultDiv = document.createElement('div');
+            resultDiv.id = 'calc-apply-result';
+            resultDiv.style.cssText = 'padding:12px 16px;background:#e8f5e9;color:var(--success);border-radius:8px;margin-top:16px';
+            applyBtn.parentElement.appendChild(resultDiv);
+          }
+          resultDiv.textContent = (window.t && window.t('calc_apply_success')) || 'Заявка принята.';
+          clearTimeout(resultDiv._hideTimer);
+          resultDiv._hideTimer = setTimeout(() => { resultDiv.textContent = ''; }, 5000);
+        });
+      }
+
+      window.addEventListener('languageChanged', calculate);
+      calculate();
+    }
+
+    document.addEventListener('DOMContentLoaded', initCalculator);
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

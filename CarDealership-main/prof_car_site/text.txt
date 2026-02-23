@@ -1,0 +1,5 @@
+pip install -r requirements.txt
+python server.py
+
+cd "C:\Users\DAR\Downloads\CarDealership-main\CarDealership-main\prof_car_site"
+python server.py
