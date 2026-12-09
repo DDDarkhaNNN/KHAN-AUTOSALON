@@ -1,0 +1,343 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Личный профиль — KHAN AUTO</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260218ios2">
+  <style>
+    .profile-container{display:grid;grid-template-columns:300px 1fr;gap:30px;margin:20px 0}
+    .profile-sidebar{background:var(--card);padding:20px;border-radius:10px;box-shadow:var(--shadow);height:fit-content}
+    .profile-avatar{width:100%;height:150px;background:var(--accent-light);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:60px;margin-bottom:16px}
+    .profile-name{font-size:18px;font-weight:600;margin-bottom:8px}
+    .profile-email{color:var(--muted);font-size:14px;margin-bottom:20px}
+    .profile-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}
+    .stat-item{text-align:center;padding:12px;background:var(--bg);border-radius:6px}
+    .stat-number{font-size:20px;font-weight:700;color:var(--accent)}
+    .stat-label{font-size:12px;color:var(--muted);margin-top:4px}
+    .profile-actions{display:flex;flex-direction:column;gap:8px}
+    .profile-actions button{padding:10px;border:1px solid var(--border);border-radius:6px;background:var(--bg);cursor:pointer;transition:all var(--transition)}
+    .profile-actions button:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .profile-tabs{display:flex;gap:16px;margin-bottom:20px;border-bottom:2px solid var(--border)}
+    .profile-tab{padding:12px 0;cursor:pointer;color:var(--muted);font-weight:600;border-bottom:2px solid transparent;transition:all var(--transition);position:relative;bottom:-2px}
+    .profile-tab.active{color:var(--accent);border-color:var(--accent)}
+    .profile-content{background:var(--card);padding:20px;border-radius:10px;box-shadow:var(--shadow)}
+    .booking-item,.favorite-item{padding:16px;border:1px solid var(--border);border-radius:6px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+    .booking-item:hover{background:var(--bg)}
+    .favorite-item:hover{background:var(--bg)}
+    .item-info h4{margin:0;font-size:16px}
+    .item-info p{margin:4px 0;color:var(--muted);font-size:13px}
+    .item-status{padding:6px 12px;border-radius:4px;font-size:12px;font-weight:600}
+    .status-completed{background:#e8f5e9;color:#28a745}
+    .status-pending{background:#fff3cd;color:#856404}
+    .status-cancelled{background:#f8d7da;color:#721c24}
+    @media(max-width:768px){
+      .profile-container{grid-template-columns:1fr}
+      .profile-sidebar{height:auto}
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" class="logo"> KHAN AUTO</a>
+      <nav class="menu">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="inventory.html" data-i18n="nav_cars">Автомобили</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="calculator.html" data-i18n="nav_calculator">Калькулятор</a>
+        <a href="gallery.html" data-i18n="nav_gallery">Галерея</a>
+        <a href="videos.html" data-i18n="nav_videos">Видео</a>
+        <a href="blog.html" data-i18n="nav_blog">Блог</a>
+        <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        <a href="reviews.html" data-i18n="nav_reviews">Отзывы</a>
+        <a href="favorites.html" data-i18n="nav_favorites">Избранное</a>
+        <a href="profile.html" aria-current="page" data-i18n="nav_profile">Профиль</a>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Мобильная навигация">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="inventory.html" data-i18n="nav_cars">Каталог</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="calculator.html" data-i18n="nav_calculator">Калькулятор</a>
+        <a href="gallery.html" data-i18n="nav_gallery">Галерея</a>
+        <a href="videos.html" data-i18n="nav_videos">Видео</a>
+        <a href="blog.html" data-i18n="nav_blog">Блог</a>
+        <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        <a href="reviews.html" data-i18n="nav_reviews">Отзывы</a>
+        <a href="favorites.html" data-i18n="nav_favorites">Избранное</a>
+        <a href="profile.html" data-i18n="nav_profile">Профиль</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLanguage('ru')">РУ</button>
+        <button class="lang-btn" onclick="setLanguage('kk')">КК</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 data-i18n="profile_title">Личный профиль</h1>
+    
+    <div class="profile-container">
+      <!-- Sidebar -->
+      <aside class="profile-sidebar">
+        <div class="profile-avatar" id="avatar">👤</div>
+        <h2 class="profile-name" id="profile-name" data-i18n="profile_guest">Гость</h2>
+        <p class="profile-email" id="profile-email">guest@example.com</p>
+        
+        <div class="profile-stats">
+          <div class="stat-item">
+            <div class="stat-number" id="stat-bookings">0</div>
+            <div class="stat-label" data-i18n="profile_test_drives">Тест-драйв</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" id="stat-favorites">0</div>
+            <div class="stat-label" data-i18n="profile_favorites">Избранные</div>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button class="btn" onclick="editProfile()" data-i18n="profile_edit">Редактировать</button>
+          <button onclick="downloadData()" style="color:var(--accent)" data-i18n="profile_download">Скачать данные</button>
+          <button onclick="clearData()" style="color:var(--error)" data-i18n="profile_clear">Очистить данные</button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <div class="profile-content">
+        <div class="profile-tabs">
+          <div class="profile-tab active" onclick="switchTab('bookings')" data-i18n="profile_bookings">Мои бронирования</div>
+          <div class="profile-tab" onclick="switchTab('favorites')" data-i18n="profile_my_favorites">Мои избранные</div>
+          <div class="profile-tab" onclick="switchTab('reviews')" data-i18n="profile_my_reviews">Мои отзывы</div>
+        </div>
+
+        <!-- Bookings Tab -->
+        <div id="tab-bookings">
+          <div id="bookings-container">
+            <!-- Will be populated -->
+          </div>
+          <div id="bookings-empty" class="card" style="display:none;text-align:center;padding:40px">
+            <p data-i18n="profile_no_bookings">У вас нет бронирований</p>
+          </div>
+        </div>
+
+        <!-- Favorites Tab -->
+        <div id="tab-favorites" style="display:none">
+          <div id="favorites-container" class="grid">
+            <!-- Will be populated -->
+          </div>
+          <div id="favorites-empty" class="card" style="display:none;text-align:center;padding:40px">
+            <p data-i18n="profile_no_favorites">Вы не добавили избранные автомобили</p>
+          </div>
+        </div>
+
+        <!-- Reviews Tab -->
+        <div id="tab-reviews" style="display:none">
+          <div id="reviews-container">
+            <!-- Will be populated -->
+          </div>
+          <div id="reviews-empty" class="card" style="display:none;text-align:center;padding:40px">
+            <p data-i18n="profile_no_reviews">Вы не написали отзывов</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer container">
+    <small data-i18n="footer_copyright">© 2025 KHAN AUTO. Все права защищены.</small>
+  </footer>
+
+  <!-- Chat Widget -->
+  <div id="chat-bubble" class="chat-bubble" role="button" tabindex="0" aria-label="Открыть чат" data-i18n-label="chat_open_label">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  </div>
+  <div id="chat-widget" class="chat-widget card" role="dialog" aria-label="Чат с поддержкой" style="display: none;">
+    <div class="chat-header">
+      <h4 data-i18n="chat_title">Чем мы можем помочь?</h4>
+      <button id="chat-close" class="icon-btn" aria-label="Закрыть чат" data-i18n-label="chat_close_label">&times;</button>
+    </div>
+    <div id="chat-body" class="chat-body" role="log" aria-live="polite" aria-label="Сообщения чата">
+      <div class="chat-message bot" data-i18n="chat_greeting">Здравствуйте! Задайте ваш вопрос, и я постараюсь помочь.</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="chat-input" placeholder="Введите вопрос..." data-placeholder="chat_placeholder" aria-label="Поле для ввода сообщения" data-i18n-label="chat_input_label">
+      <button id="chat-send" class="btn" aria-label="Отправить сообщение" data-i18n-label="chat_send_label">»</button>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js?v=20260218pro4"></script>
+  <script>
+    function initProfile() {
+      const bookings = JSON.parse(localStorage.getItem('bookings') || '[]');
+      const favs = JSON.parse(localStorage.getItem('favorites') || '[]');
+      const reviews = JSON.parse(localStorage.getItem('reviews') || '[]');
+
+      // Update stats
+      qs('#stat-bookings').textContent = bookings.length;
+      qs('#stat-favorites').textContent = favs.length;
+
+      // Set default name
+      const userName = localStorage.getItem('userName') || (window.t && window.t('profile_guest')) || 'Гость';
+      qs('#profile-name').textContent = userName;
+      qs('#profile-email').textContent = localStorage.getItem('userEmail') || 'guest@example.com';
+
+      renderBookings(bookings);
+      renderFavorites(favs);
+      renderReviews(reviews);
+
+      window.addEventListener('languageChanged', () => {
+        renderBookings(bookings);
+        renderFavorites(favs);
+        renderReviews(reviews);
+      });
+    }
+
+    function renderBookings(bookings) {
+      const container = qs('#bookings-container');
+      const empty = qs('#bookings-empty');
+
+      if (!bookings.length) {
+        container.style.display = 'none';
+        empty.style.display = 'block';
+        return;
+      }
+
+      container.style.display = 'block';
+      empty.style.display = 'none';
+      container.innerHTML = '';
+
+      bookings.forEach(b => {
+        const item = document.createElement('div');
+        item.className = 'booking-item';
+        const status = new Date(b.date) > new Date() ? 'pending' : 'completed';
+        const pendingLabel = (window.t && window.t('status_pending')) || 'В ожидании';
+        const completedLabel = (window.t && window.t('status_completed')) || 'Завершено';
+        item.innerHTML = `
+          <div class="item-info">
+            <h4>${b.car}</h4>
+            <p>📅 ${b.date}</p>
+            <p>👤 ${b.name} | 📞 ${b.phone}</p>
+          </div>
+          <span class="item-status status-${status}">${status === 'pending' ? pendingLabel : completedLabel}</span>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function renderFavorites(favs) {
+      const container = qs('#favorites-container');
+      const empty = qs('#favorites-empty');
+
+      if (!favs.length) {
+        container.style.display = 'none';
+        empty.style.display = 'block';
+        return;
+      }
+
+      container.style.display = 'grid';
+      empty.style.display = 'none';
+      container.innerHTML = '';
+
+      favs.forEach(carId => {
+        const car = INVENTORY.find(c => c.id === carId);
+        if (car) {
+          const card = document.createElement('article');
+          card.className = 'card';
+          const goCatalogLabel = (window.t && window.t('profile_go_catalog')) || 'Перейти в каталог';
+          card.innerHTML = `
+            <img src="${car.img}" alt="${car.brand} ${car.model}" loading="lazy" style="width:100%;height:160px;object-fit:cover;border-radius:8px">
+            <h3>${car.brand} ${car.model}</h3>
+            <p><strong>${formatPrice(car.price)}</strong></p>
+            <button class="btn" onclick="window.location.href='inventory.html'" style="width:100%">${goCatalogLabel}</button>
+          `;
+          container.appendChild(card);
+        }
+      });
+    }
+
+    function renderReviews(reviews) {
+      const container = qs('#reviews-container');
+      const empty = qs('#reviews-empty');
+
+      const userReviews = reviews;
+      if (!userReviews.length) {
+        container.style.display = 'none';
+        empty.style.display = 'block';
+        return;
+      }
+
+      container.style.display = 'block';
+      empty.style.display = 'none';
+      container.innerHTML = '';
+
+      userReviews.slice(0, 5).forEach(r => {
+        const item = document.createElement('div');
+        item.className = 'review-card card';
+        item.innerHTML = `
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+            <div>
+              <h3 style="margin:0;color:var(--accent)">${r.carName}</h3>
+              <p style="margin:4px 0;color:var(--muted);font-size:13px">${r.date}</p>
+            </div>
+          </div>
+          <div style="margin-bottom:12px;color:#ffc107;font-size:16px">${'★'.repeat(r.rating)}</div>
+          <p style="margin:0;color:var(--text-light)">${r.text.substring(0, 150)}...</p>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('[id^="tab-"]').forEach(t => t.style.display = 'none');
+      document.querySelectorAll('.profile-tab').forEach(t => t.classList.remove('active'));
+      
+      qs('#tab-' + tab).style.display = 'block';
+      event.target.classList.add('active');
+    }
+
+    function editProfile() {
+      const name = prompt((window.t && window.t('profile_prompt_name')) || 'Введите ваше имя:', localStorage.getItem('userName') || ((window.t && window.t('profile_guest')) || 'Гость'));
+      if (name) {
+        localStorage.setItem('userName', name);
+        qs('#profile-name').textContent = name;
+      }
+    }
+
+    function downloadData() {
+      const data = {
+        bookings: JSON.parse(localStorage.getItem('bookings') || '[]'),
+        favorites: JSON.parse(localStorage.getItem('favorites') || '[]'),
+        reviews: JSON.parse(localStorage.getItem('reviews') || '[]')
+      };
+      
+      const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'profile_data_' + new Date().toISOString().split('T')[0] + '.json';
+      a.click();
+    }
+
+    function clearData() {
+      if (confirm((window.t && window.t('profile_clear_confirm')) || 'Вы уверены? Все данные будут удалены.')) {
+        localStorage.clear();
+        location.reload();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initProfile);
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

@@ -1,0 +1,135 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Админ-панель KHAN AUTO для управления заявками и аналитикой.">
+  <title>Админ-панель — KHAN AUTO</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260218ios2">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <header class="nav" role="banner">
+    <div class="nav-inner">
+      <a class="brand" href="index.html" aria-label="KHAN AUTO - домашняя страница">
+        <img src="assets/img/logo.svg" alt="Логотип KHAN AUTO" class="logo"> KHAN AUTO
+      </a>
+      <nav class="menu" role="navigation" aria-label="Главная навигация">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="inventory.html" data-i18n="nav_cars">Каталог</a>
+        <a href="admin.html" aria-current="page">Админ</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="calculator.html" data-i18n="nav_calculator">Калькулятор</a>
+        <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        <a href="reviews.html" data-i18n="nav_reviews">Отзывы</a>
+        <a href="gallery.html" data-i18n="nav_gallery">Галерея</a>
+        <a href="videos.html" data-i18n="nav_videos">Видео</a>
+        <a href="blog.html" data-i18n="nav_blog">Блог</a>
+        <a href="favorites.html" data-i18n="nav_favorites">Избранное</a>
+        <a href="profile.html" data-i18n="nav_profile">Профиль</a>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Мобильная навигация">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="inventory.html" data-i18n="nav_cars">Каталог</a>
+        <a href="admin.html" aria-current="page">Админ</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="calculator.html" data-i18n="nav_calculator">Калькулятор</a>
+        <a href="gallery.html" data-i18n="nav_gallery">Галерея</a>
+        <a href="videos.html" data-i18n="nav_videos">Видео</a>
+        <a href="blog.html" data-i18n="nav_blog">Блог</a>
+        <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        <a href="reviews.html" data-i18n="nav_reviews">Отзывы</a>
+        <a href="favorites.html" data-i18n="nav_favorites">Избранное</a>
+        <a href="profile.html" data-i18n="nav_profile">Профиль</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="lang-switcher" role="group" aria-label="Выбор языка">
+        <button class="lang-btn active" onclick="setLanguage('ru')" aria-label="Русский язык">РУ</button>
+        <button class="lang-btn" onclick="setLanguage('kk')" aria-label="Қазақ тілі">ҚҚ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <div class="page-head">
+      <div>
+        <span class="badge" data-i18n="admin_badge">Администрирование</span>
+        <h1 data-i18n="admin_title">Панель управления</h1>
+        <p class="lead" data-i18n="admin_subtitle">Просматривайте заявки, сортируйте по дате и выгружайте данные для отчётов.</p>
+      </div>
+      <div class="admin-actions">
+        <button id="download-json" class="btn" data-i18n="btn_download">Скачать JSON</button>
+      </div>
+    </div>
+
+    <section class="features admin-stats" id="admin-stats" role="region" aria-label="Статистика">
+      <!-- Stats will be rendered here -->
+    </section>
+
+    <section class="card admin-table-card">
+      <h2 data-i18n="admin_bookings">Заявки на тест-драйв</h2>
+      <div class="admin-filters">
+        <div class="filters">
+          <input type="search" id="admin-search" placeholder="Поиск по имени, телефону или автомобилю..." aria-label="Поиск заявок" data-placeholder="admin_search">
+        </div>
+        <div class="admin-meta" aria-live="polite">
+          <span data-i18n="admin_total">Всего заявок</span>: <strong id="admin-total">0</strong>
+        </div>
+      </div>
+      <div class="table-container">
+        <table id="admin-table" class="admin-table">
+          <thead>
+            <tr>
+              <th data-sort="name" tabindex="0" role="button" aria-sort="none" data-i18n="admin_col_name">Имя</th>
+              <th data-sort="phone" tabindex="0" role="button" aria-sort="none" data-i18n="admin_col_phone">Телефон</th>
+              <th data-sort="car" tabindex="0" role="button" aria-sort="none" data-i18n="admin_col_car">Автомобиль</th>
+              <th data-sort="date" tabindex="0" role="button" aria-sort="none" data-i18n="admin_col_date">Дата</th>
+            </tr>
+          </thead>
+          <tbody id="admin-list" role="region" aria-label="Список заявок" aria-live="polite"></tbody>
+        </table>
+      </div>
+      <div id="admin-empty" class="admin-empty" hidden>
+        <h3 data-i18n="admin_empty_title">Пока нет заявок</h3>
+        <p data-i18n="admin_empty_desc">Новые заявки появятся здесь после отправки формы на сайте.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container" role="contentinfo">
+    <small data-i18n="footer">&copy; 2025 KHAN AUTO — Все права защищены.</small>
+  </footer>
+
+  <!-- Chat Widget -->
+  <div id="chat-bubble" class="chat-bubble" role="button" tabindex="0" aria-label="Открыть чат" data-i18n-label="chat_open_label">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  </div>
+  <div id="chat-widget" class="chat-widget card" role="dialog" aria-label="Чат с поддержкой" style="display: none;">
+    <div class="chat-header">
+      <h4 data-i18n="chat_title">Чем мы можем помочь?</h4>
+      <button id="chat-close" class="icon-btn" aria-label="Закрыть чат" data-i18n-label="chat_close_label">&times;</button>
+    </div>
+    <div id="chat-body" class="chat-body" role="log" aria-live="polite" aria-label="Сообщения чата">
+      <div class="chat-message bot" data-i18n="chat_greeting">Здравствуйте! Задайте ваш вопрос, и я постараюсь помочь.</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="chat-input" placeholder="Введите вопрос..." data-placeholder="chat_placeholder" aria-label="Поле для ввода сообщения" data-i18n-label="chat_input_label">
+      <button id="chat-send" class="btn" aria-label="Отправить сообщение" data-i18n-label="chat_send_label">»</button>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js?v=20260218pro4"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+

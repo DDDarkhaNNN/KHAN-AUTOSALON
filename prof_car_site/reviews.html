@@ -1,0 +1,251 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Отзывы — KHAN AUTO</title>
+  <link rel="stylesheet" href="assets/css/styles.css?v=20260218ios2">
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><img src="assets/img/logo.svg" class="logo"> KHAN AUTO</a>
+      <nav class="menu">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="inventory.html" data-i18n="nav_cars">Автомобили</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="calculator.html" data-i18n="nav_calculator">Калькулятор</a>
+        <a href="gallery.html" data-i18n="nav_gallery">Галерея</a>
+        <a href="videos.html" data-i18n="nav_videos">Видео</a>
+        <a href="blog.html" data-i18n="nav_blog">Блог</a>
+        <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        <a href="reviews.html" aria-current="page" data-i18n="nav_reviews">Отзывы</a>
+        <a href="favorites.html" data-i18n="nav_favorites">Избранное</a>
+        <a href="profile.html" data-i18n="nav_profile">Профиль</a>
+      </nav>
+      <div class="mobile-menu" id="mobileMenu" role="navigation" aria-label="Мобильная навигация">
+        <a href="index.html" data-i18n="nav_home">Главная</a>
+        <a href="inventory.html" data-i18n="nav_cars">Каталог</a>
+        <a href="about.html" data-i18n="nav_about">О нас</a>
+        <a href="calculator.html" data-i18n="nav_calculator">Калькулятор</a>
+        <a href="gallery.html" data-i18n="nav_gallery">Галерея</a>
+        <a href="videos.html" data-i18n="nav_videos">Видео</a>
+        <a href="blog.html" data-i18n="nav_blog">Блог</a>
+        <a href="contact.html" data-i18n="nav_contact">Контакты</a>
+        <a href="reviews.html" data-i18n="nav_reviews">Отзывы</a>
+        <a href="favorites.html" data-i18n="nav_favorites">Избранное</a>
+        <a href="profile.html" data-i18n="nav_profile">Профиль</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="lang-switcher">
+        <button class="lang-btn active" onclick="setLanguage('ru')">РУ</button>
+        <button class="lang-btn" onclick="setLanguage('kk')">КК</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="reviews-hero">
+      <h1 data-i18n="reviews_title">Отзывы наших клиентов</h1>
+      <p data-i18n="reviews_subtitle">Прочитайте, что говорят наши клиенты о качестве и обслуживании</p>
+    </section>
+
+    <!-- Review Form -->
+    <section class="review-form-section card" style="margin-bottom:40px;max-width:600px;margin-left:auto;margin-right:auto">
+      <h2 data-i18n="review_add">Оставить отзыв</h2>
+      <form id="review-form" class="form">
+        <div class="form-group">
+          <label for="review-car" data-i18n="review_car">Автомобиль:</label>
+          <select id="review-car" required>
+            <option value="">-- Выберите модель --</option>
+            <!-- Will be populated by JavaScript -->
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="review-name" data-i18n="review_name">Ваше имя:</label>
+          <input id="review-name" type="text" required placeholder="Введите ваше имя">
+        </div>
+
+        <div class="form-group">
+          <label for="review-rating" data-i18n="review_rating">Оценка:</label>
+          <div class="star-rating" id="review-stars">
+            <span class="star" data-rating="1">★</span>
+            <span class="star" data-rating="2">★</span>
+            <span class="star" data-rating="3">★</span>
+            <span class="star" data-rating="4">★</span>
+            <span class="star" data-rating="5">★</span>
+          </div>
+          <input id="review-rating" type="hidden" value="5" required>
+          <span id="rating-display" data-i18n="review_rating_display">5 из 5 звезд</span>
+        </div>
+
+        <div class="form-group">
+          <label for="review-text" data-i18n="review_text">Ваш отзыв:</label>
+          <textarea id="review-text" rows="5" required placeholder="Поделитесь вашим опытом..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%" data-i18n="review_submit">Отправить отзыв</button>
+      </form>
+    </section>
+
+    <!-- Reviews List -->
+    <section class="reviews-grid">
+      <h2 data-i18n="reviews_list">Все отзывы</h2>
+      <div id="reviews-container" class="reviews-list">
+        <!-- Will be populated by JavaScript -->
+      </div>
+      <div id="reviews-empty" class="empty-state" style="display:none;text-align:center;padding:40px">
+        <p data-i18n="reviews_empty">Отзывов пока нет. Будьте первым!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer container">
+    <small data-i18n="footer_copyright">© 2025 KHAN AUTO. Все права защищены.</small>
+  </footer>
+
+  <!-- Chat Widget -->
+  <div id="chat-bubble" class="chat-bubble" role="button" tabindex="0" aria-label="Открыть чат" data-i18n-label="chat_open_label">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+  </div>
+  <div id="chat-widget" class="chat-widget card" role="dialog" aria-label="Чат с поддержкой" style="display: none;">
+    <div class="chat-header">
+      <h4 data-i18n="chat_title">Чем мы можем помочь?</h4>
+      <button id="chat-close" class="icon-btn" aria-label="Закрыть чат" data-i18n-label="chat_close_label">&times;</button>
+    </div>
+    <div id="chat-body" class="chat-body" role="log" aria-live="polite" aria-label="Сообщения чата">
+      <div class="chat-message bot" data-i18n="chat_greeting">Здравствуйте! Задайте ваш вопрос, и я постараюсь помочь.</div>
+    </div>
+    <div class="chat-footer">
+      <input type="text" id="chat-input" placeholder="Введите вопрос..." data-placeholder="chat_placeholder" aria-label="Поле для ввода сообщения" data-i18n-label="chat_input_label">
+      <button id="chat-send" class="btn" aria-label="Отправить сообщение" data-i18n-label="chat_send_label">»</button>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js?v=20260218pro4"></script>
+  <script>
+    function initReviews() {
+      // Load reviews from localStorage
+      let reviews = JSON.parse(localStorage.getItem('reviews')) || [];
+
+      // Populate car select
+      const carSelect = qs('#review-car');
+      if (carSelect && typeof INVENTORY !== 'undefined') {
+        INVENTORY.forEach(car => {
+          const option = document.createElement('option');
+          option.value = car.id;
+          option.textContent = car.brand + ' ' + car.model;
+          carSelect.appendChild(option);
+        });
+      }
+
+      // Star rating
+      document.querySelectorAll('.star').forEach(star => {
+        star.addEventListener('click', () => {
+          const rating = star.dataset.rating;
+          qs('#review-rating').value = rating;
+          document.querySelectorAll('.star').forEach((s, i) => {
+            if (i + 1 <= rating) {
+              s.classList.add('active');
+            } else {
+              s.classList.remove('active');
+            }
+          });
+          qs('#rating-display').textContent = rating + ' ' + (window.t ? window.t('review_rating_of') : 'из 5 звезд');
+        });
+      });
+
+      // Initialize stars
+      document.querySelectorAll('.star').forEach((s, i) => {
+        if (i + 1 <= 5) s.classList.add('active');
+      });
+
+      // Form submission
+      qs('#review-form')?.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const carId = qs('#review-car').value;
+        const name = qs('#review-name').value.trim();
+        const rating = parseInt(qs('#review-rating').value);
+        const text = qs('#review-text').value.trim();
+
+        if (!carId || !name || !rating || !text) {
+          alert((window.t && window.t('form_fill_all')) || 'Пожалуйста, заполните все поля.');
+          return;
+        }
+
+        const car = INVENTORY.find(c => c.id === parseInt(carId));
+        const review = {
+          id: Date.now(),
+          carId: parseInt(carId),
+          carName: car ? (car.brand + ' ' + car.model) : 'Unknown',
+          name,
+          rating,
+          text,
+          date: new Date().toLocaleDateString('ru-RU')
+        };
+
+        reviews.unshift(review);
+        localStorage.setItem('reviews', JSON.stringify(reviews));
+        this.reset();
+        document.querySelectorAll('.star').forEach((s, i) => {
+          if (i + 1 <= 5) s.classList.add('active');
+        });
+        renderReviews();
+      });
+
+      renderReviews();
+
+      function renderReviews() {
+        const container = qs('#reviews-container');
+        const empty = qs('#reviews-empty');
+        
+        if (!reviews.length) {
+          container.style.display = 'none';
+          empty.style.display = 'block';
+          return;
+        }
+
+        container.style.display = 'grid';
+        empty.style.display = 'none';
+        container.innerHTML = '';
+
+        reviews.slice(0, 20).forEach(review => {
+          const reviewEl = document.createElement('div');
+          reviewEl.className = 'review-card card';
+          reviewEl.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:12px">
+              <div>
+                <h3 style="margin:0;color:var(--accent)">${review.carName}</h3>
+                <p style="margin:0;color:var(--muted);font-size:14px">${review.name}</p>
+              </div>
+              <span style="color:var(--muted);font-size:13px">${review.date}</span>
+            </div>
+            <div class="review-rating" style="margin-bottom:12px">
+              ${'★'.repeat(review.rating)}<span style="color:var(--border)">${'★'.repeat(5 - review.rating)}</span>
+            </div>
+            <p style="margin:0;color:var(--text-light);line-height:1.6">${review.text.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</p>
+          `;
+          container.appendChild(reviewEl);
+        });
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(initReviews, 500);
+    });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+
